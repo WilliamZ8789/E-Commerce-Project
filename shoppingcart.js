@@ -119,6 +119,19 @@ function showCart() {
 }
 showCart();
 
-/* function enchantment(items) {
-    
+/* function filterByCat(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    let cardCat = card.getAttribute(".data-category");
+    if(cardCat === category || category === "all") {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
+  })
+}
+filterByCat();
+
+function filterByCat(category) {
+  container.innerHTML = ""
+  //items.filter((el) =>)
 } */
