@@ -99,10 +99,13 @@ p {
     background: #0c4096;
     color: #ffffff;
     border-bottom: 2px solid #ffffff;
-    margin-bottom: -1px;
+    margin-bottom: 1px;
 }
 .tabs input[type="radio"]:checked + label + .tab-panel {
     display: block;
+}
+.tabs input:hover {
+    background: #438bff;
 }
 .page-btn {
     cursor: pointer;
@@ -152,11 +155,15 @@ p {
     height: 5rem;
     padding: 1.6rem;
     background-color: rgb(0, 137, 200);
-    border: 1px solid rgb(94, 173, 252);
+    border: 1px solid rgb(0, 92, 145);
     border-radius: 0.5rem;
-    font-weight: 600;
+    font-weight: 400;
     cursor: pointer;
-    transition: all 0.3s;
+    transition: background-color 0.25s ease, color 0.25s ease;
     margin-top: 15px;
     flex-direction: column;
+}
+.btn:hover {
+    background-color: rgb(0, 174, 255);
+    color:#ffffff;
 }
