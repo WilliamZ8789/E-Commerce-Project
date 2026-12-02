@@ -64,7 +64,6 @@ p {
 .tabs {
     display: flex;
     flex-wrap: wrap;
-    /*max-width: 100vh;*/
     padding: 1rem;
 }
 /* Hide the radio inputs */
@@ -129,7 +128,7 @@ p {
     flex-direction: column;
     width: 25rem;
     height: 30rem;
-    border-radius: 0.8rem;
+    border-radius: 0.5rem;
     padding: 3rem;
 }
 .card-title {
@@ -146,7 +145,7 @@ p {
     margin-right: 1rem;
     width: 200px;
     object-fit: cover;
-    border-radius: 0.8rem;
+    border-radius: 0.5rem;
     flex-direction: column;
 }
 .btn {
@@ -158,12 +157,33 @@ p {
     border: 1px solid rgb(0, 92, 145);
     border-radius: 0.5rem;
     font-weight: 400;
+    font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease;
     margin-top: 15px;
     flex-direction: column;
 }
 .btn:hover {
+    background-color: rgb(0, 174, 255);
+    color:#ffffff;
+}
+.checkout-button {
+    display: inline-block;
+    display: flex;
+    height: 3rem;
+    width: 60vh;
+    padding: 1.6rem;
+    background-color: rgb(0, 137, 200);
+    border: 1px solid rgb(0, 92, 145);
+    border-radius: 0.5rem;
+    font-weight: 900;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    margin-top: 15px;
+    align-items: center;
+}
+.checkout-button:hover {
     background-color: rgb(0, 174, 255);
     color:#ffffff;
 }

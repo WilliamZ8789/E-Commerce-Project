@@ -100,7 +100,7 @@ function inject(item) {
     `<div class="card">
         <h2 class="card-header">${item.name}</h2>
         <img src="${item.img}" alt="" />
-        <p>filler filler filler</p>
+        <p></p>
       </div> `,
   );
 }
@@ -117,7 +117,7 @@ buttons.forEach((btn) =>
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
-showCart();
+showCart();;';';[';;'[pj9 ]]
 
 /* function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
@@ -135,3 +135,4 @@ function filterByCat(category) {
   container.innerHTML = ""
   //items.filter((el) =>)
 } */
+
