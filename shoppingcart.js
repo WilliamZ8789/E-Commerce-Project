@@ -117,7 +117,7 @@ buttons.forEach((btn) =>
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
-showCart();;';';[';;'[pj9 ]]
+showCart();
 
 /* function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
@@ -136,3 +136,7 @@ function filterByCat(category) {
   //items.filter((el) =>)
 } */
 
+document.getElementById("clear-cart").addEventListener("click" () => {
+  cart = [];
+  
+})
