@@ -136,7 +136,7 @@ function filterByCat(category) {
   //items.filter((el) =>)
 } */
 
-document.getElementById("clear-cart").addEventListener("click" () => {
+document.getElementById("clear-cart").addEventListener("click", () => {
   cart = [];
-  
-})
+  renderCart();
+});
