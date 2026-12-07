@@ -7,7 +7,7 @@
 
 const shoppingList = [
   // All-Purpose Enchantments
-  { name: "Mending", price: 20, category: "All-Purpose Enchantments" },
+  { name: "Mending", price: 24, category: "All-Purpose Enchantments" },
   { name: "Unbreaking III", price: 28, category: "All-Purpose Enchantments" },
   { name: "Curse of Vanishing", price: 20, category: "All-Purpose Enchantments" },
   
@@ -63,6 +63,27 @@ const shoppingList = [
 let cart = [];
 let totalPrice = 0;
 
+function renderCart() {
+  const cartItems = document.getElementById("cart-items");
+  const total = document.getElementById("cart-total");
+  cartItems.innerHTML = ""; // removes all HTML contents inside the cartItems container element
+  cart.forEach(item => {
+    cartItems.insertAdjacentHTML(
+      "beforeend",
+      `<div class="cart-item">
+        <span class="cart-item-name">
+          ${item.name} - ${item.price} Emeralds
+        </span>
+        <button class="remove-btn"
+              onclick="removeFromCart('${item.name}')">
+          Remove
+        </button>
+      </div>`
+    );
+  });
+  total.textContent = totalPrice;
+}
+
 function addToCart(itemName) {
     const item = shoppingList.find(enchantment => enchantment.name === itemName);
     if (!item) {
@@ -72,21 +93,21 @@ function addToCart(itemName) {
         console.log(`${item.name} successfully added to cart!`);
         cart.push(item);
         totalPrice += item.price;
-        return(cart);
+        renderCart();
+        return cart;
     }
 }
 function removeFromCart(itemName) {
-    const itemIndex = cart.findIndex(item => item.name === itemName);
-    if (itemIndex !== -1) {
-        const removedItem = cart[itemIndex];
-        console.log(`${removedItem.name} successfully removed from cart.`);
-        cart.splice(itemIndex, 1);
-        totalPrice -= removedItem.price;
-        return(cart);
-    } else {
-        console.log(`Unable to remove "${itemName}" because it's not included in the cart.`);
-        return;
-    }
+  const itemIndex = cart.findIndex(item => item.name === itemName);
+   if (itemIndex !== -1) {
+    const [removedItem] = cart.splice(itemIndex, 1);
+    console.log(`${removedItem.name} successfully removed from cart.`);
+    totalPrice -= removedItem.price;
+    renderCart();
+    return cart;
+  }
+  console.log(`Unable to remove "${itemName}" because it's not included in the cart.`);
+  return;
 }
 /* const roundedPrice = totalPrice.toFixed(2); */
 
@@ -95,48 +116,41 @@ x.style.display = "flex";
 
 function inject(item) {
   const container = document.querySelector(".container");
+  if(!container) return;
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card">
+    `<div class="card" data-item="${item.name}">
         <h2 class="card-header">${item.name}</h2>
         <img src="${item.img}" alt="" />
         <p></p>
       </div> `,
   );
 }
-//reminder to add class to button
+
 const buttons = document.querySelectorAll(".btn");
-buttons.forEach((btn) =>
-  btn.addEventListener("click", function (event) {
-    console.log(event.target.closest(".card").getAttribute("data-item"));
-    //go find item in array
-    //items[data-item]
-  }),
-);
+buttons.forEach((btn) => {
+  btn.addEventListener("click", (event) => {
+    const card = event.target.closest(".card");
+    const itemName = card && card.getAttribute("data-item");
+    
+    if (itemName) {
+      addToCart(itemName);
+    }
+  });
+});
 
 function showCart() {
-  document.querySelector(".pop").style.display = "flex";
+  const pop = document.querySelector(".pop");
+  if (pop) {
+    pop.style.display = "flex";
+  }
 }
-showCart();
 
-/* function filterByCat(category) {
-  document.querySelectorAll(".card").forEach((card) => {
-    let cardCat = card.getAttribute(".data-category");
-    if(cardCat === category || category === "all") {
-      card.style.display = "flex";
-    } else {
-      card.style.display = "none";
-    }
-  })
+const clearCartBtn = document.getElementById("clear-cart")
+if (clearCartBtn) {
+  clearCartBtn.addEventListener("click", () => {
+    cart = [];
+    totalPrice = 0;
+    renderCart();
+  });
 }
-filterByCat();
-
-function filterByCat(category) {
-  container.innerHTML = ""
-  //items.filter((el) =>)
-} */
-
-document.getElementById("clear-cart").addEventListener("click", () => {
-  cart = [];
-  renderCart();
-});
